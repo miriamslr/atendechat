@@ -1,0 +1,63 @@
+name: Temporary Saira font package
+
+on:
+  push:
+    branches:
+      - tmp/saira-font-transfer-20260830
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build official Saira package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "Saira - Tipografia Completa"
+
+          curl -fL "https://raw.githubusercontent.com/Omnibus-Type/Saira/master/Saira/fonts/variable/Saira%5Bwdth%2Cwght%5D.ttf" -o "Saira - Tipografia Completa/Saira-Variable.ttf"
+          curl -fL "https://raw.githubusercontent.com/Omnibus-Type/Saira/master/Saira/fonts/variable/Saira-Italic%5Bwdth%2Cwght%5D.ttf" -o "Saira - Tipografia Completa/Saira-Italic-Variable.ttf"
+          curl -fL "https://raw.githubusercontent.com/Omnibus-Type/Saira/master/OFL.txt" -o "Saira - Tipografia Completa/OFL.txt"
+
+          cat > "Saira - Tipografia Completa/LEIA-ME - Tá no Hype.txt" <<'EOF'
+          TÁ NO HYPE — TIPOGRAFIA OFICIAL
+
+          Família oficial: Saira
+          Fonte: Omnibus-Type / Saira
+          Licença: SIL Open Font License 1.1 (OFL)
+
+          Arquivos:
+          - Saira-Variable.ttf — estilos romanos
+          - Saira-Italic-Variable.ttf — estilos itálicos
+
+          Eixos variáveis oficiais:
+          - Peso (wght): 100–900
+          - Largura (wdth): 50–125
+
+          Os dois TTFs variáveis reúnem a família completa de pesos e larguras, incluindo proporções condensadas e semi-condensadas.
+
+          Direção tipográfica do logo Tá no Hype:
+          - HYPE: Saira pesada/Black Italic, em proporção semi-condensada, com ajustes ópticos próprios do wordmark.
+          - TÁ NO: Saira pesada/Black Italic, em proporção mais condensada.
+
+          O logo final pode receber ajustes próprios de kerning, largura e desenho sem alterar a família tipográfica oficial.
+
+          Fonte oficial upstream:
+          https://github.com/Omnibus-Type/Saira
+          EOF
+
+          test -s "Saira - Tipografia Completa/Saira-Variable.ttf"
+          test -s "Saira - Tipografia Completa/Saira-Italic-Variable.ttf"
+          test -s "Saira - Tipografia Completa/OFL.txt"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: saira-tipografia-completa-ta-no-hype
+          path: "Saira - Tipografia Completa"
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 1
